@@ -38,14 +38,14 @@
 
     <div class="card">
         <div style="font-size:13px; color:#94a3b8;">আপনার বর্তমান ব্যালেন্স</div>
-        <div class="balance-amount">$<span id="balance">0.00</span></div>
-        <div class="stats">আজকের টাস্ক: <span id="adCount">0</span> / 40 টি &nbsp;|&nbsp; রেফার: <span id="referCount">0</span> / 10 জন</div>
+        <div class="balance-amount">$<span id="balance">0.000</span></div>
+        <div class="stats">আজকের টাস্ক: <span id="adCount">0</span> / 50 টি &nbsp;|&nbsp; রেফার: <span id="referCount">0</span> / 10 জন</div>
     </div>
 
     <div class="card">
-        <h3>📺 ডেইলি অ্যাড টাস্ক (৪০টি)</h3>
-        <p style="font-size:12px; color:#cbd5e1;">প্রতিটি অ্যাড দেখলে পাবেন $0.01</p>
-        <button class="btn btn-ad" id="watchAdBtn" onclick="watchAd()">▶️ Watch Ad (+$0.01)</button>
+        <h3>📺 ডেইলি অ্যাড টাস্ক (৫০টি)</h3>
+        <p style="font-size:12px; color:#cbd5e1;">প্রতিটি অ্যাড দেখলে পাবেন $0.002</p>
+        <button class="btn btn-ad" id="watchAdBtn" onclick="watchAd()">▶️ Watch Ad (+$0.002)</button>
     </div>
 
     <div class="card">
@@ -56,13 +56,13 @@
 
     <div class="card">
         <h3>📢 ফলো ও সাবস্ক্রাইব টাস্ক</h3>
-        <button class="btn btn-task" id="task1Btn" onclick="completeTask('task1', 'https://t.me', 0.02)">Join Official Channel (+$0.02)</button>
+        <button class="btn btn-task" id="task1Btn" onclick="completeTask('task1', 'https://t.me' + '/telegram', 0.010)">Join Official Channel (+$0.010)</button>
     </div>
 
     <div class="card">
         <h3>💳 সাপ্তাহিক পেমেন্ট (Withdraw)</h3>
         <div class="notice">
-            • মিনিমাম উইথড্র: <b>$6.00</b> ও কমপক্ষে <b>১০টি রেফার</b><br>
+            • মিনিমাম উইথড্র: <b>$2.00</b> ও কমপক্ষে <b>১০টি রেফার</b><br>
             • পেমেন্ট সময়: <b>প্রতি সপ্তাহে (বৃহস্পতিবার)</b> পেমেন্ট করা হয়।
         </div>
         <button class="btn btn-withdraw" onclick="toggleWithdraw()">Withdraw করুন</button>
@@ -103,38 +103,38 @@
             localStorage.setItem('adCount', '0');
         }
 
-        let balance = parseFloat(localStorage.getItem('userBalance')) || 0.00;
+        let balance = parseFloat(localStorage.getItem('userBalance')) || 0.000;
         let adCount = parseInt(localStorage.getItem('adCount')) || 0;
         let referCount = parseInt(localStorage.getItem('referCount')) || 0;
 
         function updateUI() {
-            document.getElementById('balance').innerText = balance.toFixed(2);
+            document.getElementById('balance').innerText = balance.toFixed(3);
             document.getElementById('adCount').innerText = adCount;
             document.getElementById('referCount').innerText = referCount;
 
             const adBtn = document.getElementById('watchAdBtn');
-            if (adCount >= 40) {
-                adBtn.innerText = "✅ আজকের ৪০টি টাস্ক শেষ";
+            if (adCount >= 50) {
+                adBtn.innerText = "✅ আজকের ৫০টি টাস্ক শেষ";
                 adBtn.disabled = true;
             }
             if (localStorage.getItem('task1_done')) {
                 const btn = document.getElementById('task1Btn');
-                btn.innerText = "✅ Completed (+$0.02)";
+                btn.innerText = "✅ Completed (+$0.010)";
                 btn.disabled = true;
             }
         }
         updateUI();
 
         function watchAd() {
-            if (adCount >= 40) return alert('আজকের ৪০টি টাস্ক শেষ! আগামীকাল আবার কাজ করবেন।');
+            if (adCount >= 50) return alert('আজকের ৫০টি টাস্ক শেষ! আগামীকাল আবার কাজ করবেন।');
             if (typeof show_12373536 === 'function') {
                 show_12373536().then(() => {
-                    balance += 0.01;
+                    balance += 0.002;
                     adCount += 1;
-                    localStorage.setItem('userBalance', balance.toFixed(2));
+                    localStorage.setItem('userBalance', balance.toFixed(3));
                     localStorage.setItem('adCount', adCount);
                     updateUI();
-                    alert('অভিনন্দন! $0.01 যোগ হয়েছে।');
+                    alert('অভিনন্দন! $0.002 যোগ হয়েছে।');
                 }).catch(() => alert('অ্যাড লোড হতে সমস্যা হচ্ছে, আবার চেষ্টা করুন।'));
             } else {
                 alert('অ্যাড লোড হচ্ছে, ২ সেকেন্ড পর আবার ক্লিক করুন।');
@@ -142,7 +142,7 @@
         }
 
         function copyReferLink() {
-            const link = `https://t.me{userId}`;
+            const link = 'https://t.me' + '/FreeTimeEarning_bot?start=' + userId;
             navigator.clipboard.writeText(link).then(() => alert('রেফার লিংক কপি হয়েছে:\n' + link)).catch(() => prompt('কপি করুন:', link));
         }
 
@@ -151,10 +151,10 @@
             window.open(url, '_blank');
             setTimeout(() => {
                 balance += reward;
-                localStorage.setItem('userBalance', balance.toFixed(2));
+                localStorage.setItem('userBalance', balance.toFixed(3));
                 localStorage.setItem(id + '_done', 'true');
                 updateUI();
-                alert('টাস্ক সম্পন্ন! $' + reward.toFixed(2) + ' যোগ হয়েছে।');
+                alert('টাস্ক সম্পন্ন! $' + reward.toFixed(3) + ' যোগ হয়েছে।');
             }, 4000);
         }
 
@@ -167,12 +167,12 @@
             const acc = document.getElementById('accountNumber').value.trim();
 
             if (referCount < 10) return alert(`উইথড্র করতে কমপক্ষে ১০টি রেফার থাকতে হবে। আপনার রেফার: ${referCount}টি।`);
-            if (balance < 6.00) return alert('উইথড্র করার জন্য কমপক্ষে $6.00 ব্যালেন্স থাকতে হবে।');
+            if (balance < 2.00) return alert('উইথড্র করার জন্য কমপক্ষে $2.00 ব্যালেন্স থাকতে হবে।');
             if (!acc) return alert('আপনার বিকাশ/নগদ নম্বর বা Binance ID দিন।');
 
             const msg = `🔔 নতুন উইথড্র রিকোয়েস্ট!\n👤 নাম: ${userName} (${username})\n🆔 ID: ${userId}\n💰 পরিমাণ: $${balance.toFixed(2)}\n💳 মাধ্যম: ${method}\n📱 নম্বর: ${acc}`;
             if (BOT_TOKEN !== "YOUR_BOT_TOKEN_HERE" && ADMIN_CHAT_ID !== "YOUR_TELEGRAM_ID_HERE") {
-                fetch(`https://telegram.org{BOT_TOKEN}/sendMessage`, {
+                fetch('https://telegram.org' + '/bot' + BOT_TOKEN + '/sendMessage', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ chat_id: ADMIN_CHAT_ID, text: msg })
@@ -180,8 +180,8 @@
             }
 
             alert(`আপনার $${balance.toFixed(2)} (${method}: ${acc}) উইথড্র রিকোয়েস্ট গৃহীত হয়েছে! প্রতি বৃহস্পতিবার পেমেন্ট করা হয়।`);
-            balance = 0.00;
-            localStorage.setItem('userBalance', '0.00');
+            balance = 0.000;
+            localStorage.setItem('userBalance', '0.000');
             updateUI();
             toggleWithdraw();
         }
