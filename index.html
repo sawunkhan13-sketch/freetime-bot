@@ -23,6 +23,8 @@ body{font-family:sans-serif;background:#0b1120;color:#fff;padding:15px 15px 80px
 .bg{background:#059669}.bb{background:#2563eb}.bp{background:#7c3aed}.bo{background:#d97706}.btn:disabled{background:#475569;opacity:.6}
 input,select{width:100%;padding:11px;margin:6px 0;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:14px}
 .nt{background:rgba(245,158,11,.15);border:1px solid #f59e0b;border-radius:8px;padding:10px;font-size:12px;color:#fcd34d;margin-bottom:10px;line-height:1.4}
+.h-item{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.badge-p{background:rgba(245,158,11,.2);color:#fbbf24;padding:4px 8px;border-radius:6px;font-weight:bold;border:1px solid #f59e0b}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#1e293b;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #334155;padding:8px 0;z-index:99}
 .ni{background:none;border:none;color:#94a3b8;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
 .ni.act{color:#38bdf8;font-weight:bold}
@@ -53,6 +55,8 @@ input,select{width:100%;padding:11px;margin:6px 0;border-radius:8px;border:1px s
 <select id="mth"><option value="bKash">bKash (বিকাশ)</option><option value="Nagad">Nagad (নগদ)</option><option value="Binance">Binance (USDT)</option></select>
 <input type="text" id="acc" placeholder="বিকাশ/নগদ নম্বর বা Binance ID দিন">
 <button class="btn bo" onclick="sW()">পেমেন্ট রিকোয়েস্ট পাঠান</button></div>
+
+<div class="cd"><h3>📜 পেমেন্ট হিস্ট্রি (History)</h3><div id="hList" style="font-size:12px;color:#94a3b8">এখনো কোনো উইথড্র রিকোয়েস্ট নেই।</div></div>
 </div>
 
 <div class="nav">
@@ -69,12 +73,13 @@ window.addEventListener('load',function(){if(window.Telegram&&window.Telegram.We
 function sw(id,b){document.querySelectorAll('.pg').forEach(p=>p.classList.remove('act'));document.querySelectorAll('.ni').forEach(n=>n.classList.remove('act'));document.getElementById(id).classList.add('act');b.classList.add('act')}
 const td=new Date().toDateString();if(localStorage.getItem('ld')!==td){localStorage.setItem('ld',td);localStorage.setItem('ac','0')}
 let bal=parseFloat(localStorage.getItem('ub'))||0,ac=parseInt(localStorage.getItem('ac'))||0,rc=parseInt(localStorage.getItem('rc'))||0;
-function ui(){document.querySelectorAll('.bD').forEach(e=>e.innerText=bal.toFixed(3));document.querySelectorAll('.aD').forEach(e=>e.innerText=ac);document.querySelectorAll('.rD').forEach(e=>e.innerText=rc);if(ac>=50)document.querySelectorAll('.wB').forEach(b=>{b.innerText="✅ আজকের ৫০টি টাস্ক শেষ";b.disabled=true});if(localStorage.getItem('t1'))document.querySelectorAll('.t1B').forEach(b=>{b.innerText="✅ Completed (+$0.010)";b.disabled=true})}
+let hist=JSON.parse(localStorage.getItem('wh')||'[]');
+function ui(){document.querySelectorAll('.bD').forEach(e=>e.innerText=bal.toFixed(3));document.querySelectorAll('.aD').forEach(e=>e.innerText=ac);document.querySelectorAll('.rD').forEach(e=>e.innerText=rc);if(ac>=50)document.querySelectorAll('.wB').forEach(b=>{b.innerText="✅ আজকের ৫০টি টাস্ক শেষ";b.disabled=true});if(localStorage.getItem('t1'))document.querySelectorAll('.t1B').forEach(b=>{b.innerText="✅ Completed (+$0.010)";b.disabled=true});const hl=document.getElementById('hList');if(hist.length>0){hl.innerHTML=hist.map(x=>`<div class="h-item"><div><b>$${x.amt} (${x.mth})</b><br><span style="color:#94a3b8">${x.acc} • ${x.dt}</span></div><span class="badge-p">⏳ Pending</span></div>`).join('')}}
 ui();
 function wAd(){if(ac>=50)return alert('আজকের ৫০টি টাস্ক শেষ!');if(typeof show_12373536==='function'){show_12373536().then(()=>{bal+=0.002;ac+=1;localStorage.setItem('ub',bal.toFixed(3));localStorage.setItem('ac',ac);ui();alert('অভিনন্দন! $0.002 যোগ হয়েছে।')}).catch(()=>alert('আবার চেষ্টা করুন।'))}else{alert('অ্যাড লোড হচ্ছে, ২ সেকেন্ড পর ক্লিক করুন।')}}
 function cpR(){const l='https://t.me'+'/FreeTimeEarning_bot?start='+uI;navigator.clipboard.writeText(l).then(()=>alert('রেফার লিংক কপি হয়েছে:\n'+l)).catch(()=>prompt('কপি করুন:',l))}
 function cT(id,u,r){if(localStorage.getItem(id))return;window.open(u,'_blank');setTimeout(()=>{bal+=r;localStorage.setItem('ub',bal.toFixed(3));localStorage.setItem(id,'1');ui();alert('টাস্ক সম্পন্ন! $'+r.toFixed(3)+' যোগ হয়েছে।')},4000)}
-function sW(){const m=document.getElementById('mth').value,a=document.getElementById('acc').value.trim();if(rc<10)return alert('উইথড্র করতে কমপক্ষে ১০টি রেফার লাগবে।');if(bal<2)return alert('মিনিমাম উইথড্র $2.00।');if(!a)return alert('পেমেন্ট নম্বর দিন।');const ms=`🔔 নতুন উইথড্র!\nনাম: ${uN} (${uU})\nID: ${uI}\nপরিমাণ: $${bal.toFixed(2)}\nমাধ্যম: ${m}\nনম্বর: ${a}`;fetch('https://telegram.org'+'/bot'+TK+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CID,text:ms})});alert('উইথড্র রিকোয়েস্ট গৃহীত হয়েছে! প্রতি বৃহস্পতিবার পেমেন্ট করা হয়।');bal=0;localStorage.setItem('ub','0');ui()}
+function sW(){const m=document.getElementById('mth').value,a=document.getElementById('acc').value.trim();if(rc<10)return alert('উইথড্র করতে কমপক্ষে ১০টি রেফার লাগবে।');if(bal<2)return alert('মিনিমাম উইথড্র $2.00।');if(!a)return alert('পেমেন্ট নম্বর দিন।');const amt=bal.toFixed(2),dt=new Date().toLocaleDateString();const ms=`🔔 নতুন উইথড্র!\nনাম: ${uN} (${uU})\nID: ${uI}\nপরিমাণ: $${amt}\nমাধ্যম: ${m}\nনম্বর: ${a}`;fetch('https://telegram.org'+'/bot'+TK+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CID,text:ms})});hist.unshift({amt,mth:m,acc:a,dt});localStorage.setItem('wh',JSON.stringify(hist));alert('উইথড্র রিকোয়েস্ট গৃহীত হয়েছে! প্রতি বৃহস্পতিবার পেমেন্ট করা হয়।');bal=0;localStorage.setItem('ub','0');document.getElementById('acc').value='';ui()}
 </script>
 </body>
 </html>
