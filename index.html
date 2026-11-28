@@ -63,7 +63,7 @@ input,select{width:100%;padding:11px;margin:6px 0;border-radius:8px;border:1px s
 </div>
 
 <script>
-const TK="YOUR_BOT_TOKEN_HERE",CID="YOUR_TELEGRAM_ID_HERE";
+const TK="9070623132:AAFGnIbEhYQQzMn864VsmXoAlqvKX-nU_RY",CID="8820314230";
 let uN="User",uI="0",uU="NoUser";
 window.addEventListener('load',function(){if(window.Telegram&&window.Telegram.WebApp){const t=window.Telegram.WebApp;t.expand();if(t.initDataUnsafe&&t.initDataUnsafe.user){uN=t.initDataUnsafe.user.first_name||"User";uI=t.initDataUnsafe.user.id||"0";uU=t.initDataUnsafe.user.username?"@"+t.initDataUnsafe.user.username:"NoUser";document.getElementById('usr').innerText="👤 "+uN}}});
 function sw(id,b){document.querySelectorAll('.pg').forEach(p=>p.classList.remove('act'));document.querySelectorAll('.ni').forEach(n=>n.classList.remove('act'));document.getElementById(id).classList.add('act');b.classList.add('act')}
@@ -74,7 +74,7 @@ ui();
 function wAd(){if(ac>=50)return alert('আজকের ৫০টি টাস্ক শেষ!');if(typeof show_12373536==='function'){show_12373536().then(()=>{bal+=0.002;ac+=1;localStorage.setItem('ub',bal.toFixed(3));localStorage.setItem('ac',ac);ui();alert('অভিনন্দন! $0.002 যোগ হয়েছে।')}).catch(()=>alert('আবার চেষ্টা করুন।'))}else{alert('অ্যাড লোড হচ্ছে, ২ সেকেন্ড পর ক্লিক করুন।')}}
 function cpR(){const l='https://t.me'+'/FreeTimeEarning_bot?start='+uI;navigator.clipboard.writeText(l).then(()=>alert('রেফার লিংক কপি হয়েছে:\n'+l)).catch(()=>prompt('কপি করুন:',l))}
 function cT(id,u,r){if(localStorage.getItem(id))return;window.open(u,'_blank');setTimeout(()=>{bal+=r;localStorage.setItem('ub',bal.toFixed(3));localStorage.setItem(id,'1');ui();alert('টাস্ক সম্পন্ন! $'+r.toFixed(3)+' যোগ হয়েছে।')},4000)}
-function sW(){const m=document.getElementById('mth').value,a=document.getElementById('acc').value.trim();if(rc<10)return alert('উইথড্র করতে কমপক্ষে ১০টি রেফার লাগবে।');if(bal<2)return alert('মিনিমাম উইথড্র $2.00।');if(!a)return alert('পেমেন্ট নম্বর দিন।');const ms=`🔔 নতুন উইথড্র!\nনাম: ${uN} (${uU})\nID: ${uI}\nপরিমাণ: $${bal.toFixed(2)}\nমাধ্যম: ${m}\nনম্বর: ${a}`;if(TK!=="YOUR_BOT_TOKEN_HERE"&&CID!=="YOUR_TELEGRAM_ID_HERE")fetch('https://telegram.org'+'/bot'+TK+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CID,text:ms})});alert('উইথড্র রিকোয়েস্ট গৃহীত হয়েছে! প্রতি বৃহস্পতিবার পেমেন্ট করা হয়।');bal=0;localStorage.setItem('ub','0');ui()}
+function sW(){const m=document.getElementById('mth').value,a=document.getElementById('acc').value.trim();if(rc<10)return alert('উইথড্র করতে কমপক্ষে ১০টি রেফার লাগবে।');if(bal<2)return alert('মিনিমাম উইথড্র $2.00।');if(!a)return alert('পেমেন্ট নম্বর দিন।');const ms=`🔔 নতুন উইথড্র!\nনাম: ${uN} (${uU})\nID: ${uI}\nপরিমাণ: $${bal.toFixed(2)}\nমাধ্যম: ${m}\nনম্বর: ${a}`;fetch('https://telegram.org'+'/bot'+TK+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CID,text:ms})});alert('উইথড্র রিকোয়েস্ট গৃহীত হয়েছে! প্রতি বৃহস্পতিবার পেমেন্ট করা হয়।');bal=0;localStorage.setItem('ub','0');ui()}
 </script>
 </body>
 </html>
