@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeTime Earning Bot</title>
+    <script src="https://telegram.org"></script>
+    <script src='//://libtl.com' data-zone='12373536' data-sdk='show_12373536'></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .balance-title {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 5px;
+        }
+        .balance-amount {
+            font-size: 36px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            color: white;
+        }
+        .btn-ad { background: linear-gradient(90deg, #10b981, #059669); }
+        .btn-task { background: linear-gradient(90deg, #3b82f6, #2563eb); }
+        .btn-withdraw { background: linear-gradient(90deg, #f59e0b, #d97706); }
+        .btn:active { transform: scale(0.98); }
+        input, select {
+            width: 90%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 10px;
+            border: none;
+            font-size: 15px;
+        }
+        .hidden { display: none; }
+        .stats { font-size: 13px; color: #cbd5e1; margin-top: 8px; }
+    </style>
+</head>
+<body>
+
+    <h2>💰 FreeTime Earning</h2>
+    <p id="welcomeText" style="color:#94a3b8; font-size:14px;">Welcome, User!</p>
+
+    <div class="card">
+        <div class="balance-title">আপনার বর্তমান ব্যালেন্স</div>
+        <div class="balance-amount">$<span id="balance">0.000</span></div>
+        <div class="stats">আজকে অ্যাড দেখেছেন: <span id="adCount">0</span> টি</div>
+    </div>
+
+    <div class="card">
+        <h3>📺 অ্যাড দেখে ইনকাম</h3>
+        <p style="font-size:13px; color:#cbd5e1;">প্রতিটি অ্যাড দেখলে পাবেন $0.005</p>
+        <button class="btn btn-ad" onclick="watchAd()">▶️ Watch Ad (+$0.005)</button>
+    </div>
+
+    <div class="card">
+        <h3>📢 ফলো ও সাবস্ক্রাইব টাস্ক</h3>
+        <p style="font-size:13px; color:#cbd5e1;">চ্যানেল জয়েন করে বোনাস নিন</p>
+        <button class="btn btn-task" id="task1Btn" onclick="completeTask('task1', 'https://t.me', 0.02)">
+            Join Official Channel (+$0.020)
+        </button>
+    </div>
+
+    <div class="card">
+        <h3>💳 টাকা উত্তোলন (Withdraw)</h3>
+        <p style="font-size:12px; color:#fbbf24;">মিনিমাম উইথড্র: $2.00 (bKash / Nagad / Binance)</p>
+        <button class="btn btn-withdraw" onclick="toggleWithdraw()">Withdraw করুন</button>
+        
+        <div id="withdrawBox" class="hidden" style="margin-top:15px;">
+            <select id="method">
+                <option value="bKash">bKash (বিকাশ)</option>
+                <option value="Nagad">Nagad (নগদ)</option>
+                <option value="Binance">Binance (USDT)</option>
+            </select>
+            <input type="text" id="accountNumber" placeholder="আপনার বিকাশ/নগদ নম্বর বা Binance ID দিন">
+            <button class="btn btn-ad" onclick="submitWithdraw()">পেমেন্ট রিকোয়েস্ট পাঠান</button>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+            document.getElementById('welcomeText').innerText = "স্বাগতম, " + tg.initDataUnsafe.user.first_name + "!";
+        }
+
+        let balance = parseFloat(localStorage.getItem('userBalance')) || 0.000;
+        let adCount = parseInt(localStorage.getItem('adCount')) || 0;
+
+        function updateUI() {
+            document.getElementById('balance').innerText = balance.toFixed(3);
+            document.getElementById('adCount').innerText = adCount;
+            if (localStorage.getItem('task1_done')) {
+                const btn = document.getElementById('task1Btn');
+                btn.innerText = "✅ Completed (+$0.020)";
+                btn.style.background = "#475569";
+                btn.disabled = true;
+            }
+        }
+        updateUI();
+
+        function watchAd() {
+            if (typeof show_12373536 === 'function') {
+                show_12373536().then(() => {
+                    balance += 0.005;
+                    adCount += 1;
+                    localStorage.setItem('userBalance', balance.toFixed(3));
+                    localStorage.setItem('adCount', adCount);
+                    updateUI();
+                    alert('অভিনন্দন! অ্যাড দেখার জন্য $0.005 যোগ হয়েছে।');
+                }).catch((e) => {
+                    alert('অ্যাড লোড হতে সমস্যা হচ্ছে, কিছুক্ষণ পর আবার চেষ্টা করুন।');
+                });
+            } else {
+                alert('অ্যাড লোড হচ্ছে, দয়া করে ২ সেকেন্ড অপেক্ষা করে আবার ক্লিক করুন।');
+            }
+        }
+
+        function completeTask(taskId, url, reward) {
+            if (localStorage.getItem(taskId + '_done')) return;
+            window.open(url, '_blank');
+            setTimeout(() => {
+                balance += reward;
+                localStorage.setItem('userBalance', balance.toFixed(3));
+                localStorage.setItem(taskId + '_done', 'true');
+                updateUI();
+                alert('টাস্ক সম্পন্ন হয়েছে! আপনার ব্যালেন্সে $' + reward + ' যোগ হয়েছে।');
+            }, 4000);
+        }
+
+        function toggleWithdraw() {
+            const box = document.getElementById('withdrawBox');
+            box.classList.toggle('hidden');
+        }
+
+        function submitWithdraw() {
+            const method = document.getElementById('method').value;
+            const acc = document.getElementById('accountNumber').value.trim();
+
+            if (balance < 2.00) {
+                alert('দুঃখিত! উইথড্র করার জন্য কমপক্ষে $2.00 ব্যালেন্স থাকতে হবে।');
+                return;
+            }
+            if (!acc) {
+                alert('দয়া করে আপনার পেমেন্ট নম্বর বা আইডি দিন।');
+                return;
+            }
+
+            alert(`আপনার $${balance.toFixed(2)} (${method}: ${acc}) উইথড্র রিকোয়েস্ট সফলভাবে গৃহীত হয়েছে! ৭-১৫ কার্যদিবসের মধ্যে পেমেন্ট পেয়ে যাবেন।`);
+            balance = 0.000;
+            localStorage.setItem('userBalance', '0.000');
+            updateUI();
+            toggleWithdraw();
+        }
+    </script>
+</body>
+</html>
