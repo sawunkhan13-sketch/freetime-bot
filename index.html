@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FreeTime Earning</title>
 <script>
 var s1=document.createElement('script');s1.src='https://telegram.org'+'/js/telegram-web-app.js';document.head.appendChild(s1);
@@ -10,100 +9,84 @@ var s2=document.createElement('script');s2.src='https://libtl.com'+'/sdk.js';s2.
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:sans-serif;background:linear-gradient(135deg,#0f172a,#1e1b4b,#0f172a);color:#fff;padding:14px 14px 85px;min-height:100vh}
-.top-bar{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.08);border:1px solid rgba(168,85,247,0.4);border-radius:30px;padding:8px 14px;margin-bottom:14px}
-.u-info{display:flex;align-items:center;gap:10px}
-.u-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ec4899,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:16px;color:#fff}
-.u-name{font-size:14px;font-weight:bold;color:#fff}.u-uid{font-size:11px;color:#cbd5e1}
-.brand-pill{background:linear-gradient(90deg,#f59e0b,#ec4899);padding:5px 12px;border-radius:20px;font-size:11px;font-weight:bold;color:#fff}
+body{font-family:sans-serif;background:linear-gradient(135deg,#0f172a,#1e1b4b,#0f172a);color:#fff;padding:12px 12px 80px;min-height:100vh}
+.tb{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.08);border:1px solid #a855f7;border-radius:30px;padding:7px 14px;margin-bottom:12px}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#ec4899,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:bold}
 .pg{display:none}.pg.act{display:block}
-.bal-card{background:linear-gradient(135deg,#2563eb,#7c3aed,#db2777);border-radius:18px;padding:18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 24px rgba(124,58,237,0.35)}
-.bal-lbl{font-size:12px;color:#e0e7ff}.bal-num{font-size:30px;font-weight:800;color:#fff;margin:4px 0}.bal-upd{font-size:10px;color:#ddd6fe}
-.min-pill{background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.35);padding:7px 12px;border-radius:20px;font-size:11px;color:#fff;font-weight:600;white-space:nowrap}
-.banner-box{background:linear-gradient(135deg,#111827,#1e1b4b);border:1px solid rgba(236,72,153,0.35);border-radius:16px;padding:18px 14px;text-align:center;margin-bottom:14px}
-.b-logo{display:inline-flex;align-items:center;gap:10px;font-size:24px;font-weight:800;color:#38bdf8}
-.b-circle{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ec4899,#3b82f6);display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
-.st-box{border-radius:13px;padding:10px 5px;text-align:center;border:1px solid rgba(255,255,255,0.15)}
-.c1{background:linear-gradient(135deg,#065f46,#047857)}.c2{background:linear-gradient(135deg,#1e40af,#2563eb)}.c3{background:linear-gradient(135deg,#5b21b6,#7c3aed)}.c4{background:linear-gradient(135deg,#9a3412,#ea580c)}
-.st-v{font-size:13px;font-weight:bold;color:#fff;margin-bottom:3px}.st-l{font-size:10px;color:#e2e8f0}
-.cd{background:rgba(30,41,59,0.9);border:1px solid rgba(148,163,184,0.2);border-radius:15px;padding:15px;margin-bottom:12px}
-.cd h3{font-size:15px;margin-bottom:6px;color:#f8fafc}.cd p{font-size:12px;color:#cbd5e1;margin-bottom:10px;line-height:1.4}
-.btn{display:block;width:100%;padding:12px;border:none;border-radius:11px;font-size:14px;font-weight:bold;cursor:pointer;color:#fff;text-align:center;margin-top:6px}
-.b-sky{background:linear-gradient(90deg,#0284c7,#3b82f6)}.b-grn{background:linear-gradient(90deg,#059669,#10b981)}.b-pur{background:linear-gradient(90deg,#7c3aed,#db2777)}.b-drk{background:#334155}.btn:disabled{opacity:.5;cursor:not-allowed}
-.m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 14px}
-.m-card{background:#1e293b;border:2px solid #334155;border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer}
-.m-card.sel{border-color:#38bdf8;box-shadow:0 4px 15px rgba(56,189,248,0.35)}
-.lg-box{width:42px;height:42px;border-radius:12px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#fff}
-.lg-bk{background:#E2136E}.lg-ng{background:linear-gradient(135deg,#F7941D,#ED1C24)}.lg-bn{background:#181A20;color:#F3BA2F;border:1.5px solid #F3BA2F}
-.m-txt{font-size:12px;font-weight:bold;color:#fff}
-label{display:block;font-size:12px;color:#e2e8f0;margin:8px 0 4px}
-input,select{width:100%;padding:11px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:13px}
-.h-item{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:11px}
-.badge-p{background:rgba(245,158,11,.2);color:#fbbf24;padding:4px 8px;border-radius:6px;font-weight:bold;border:1px solid #f59e0b}
+.bc{background:linear-gradient(135deg,#2563eb,#7c3aed,#db2777);border-radius:16px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.bn{background:#111827;border:1px solid #ec4899;border-radius:14px;padding:15px;text-align:center;margin-bottom:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.sb{border-radius:12px;padding:9px 4px;text-align:center;font-size:11px}
+.c1{background:#047857}.c2{background:#2563eb}.c3{background:#7c3aed}.c4{background:#ea580c}
+.cd{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:14px;margin-bottom:10px}
+.btn{display:block;width:100%;padding:11px;border:none;border-radius:10px;font-size:14px;font-weight:bold;cursor:pointer;color:#fff;margin-top:6px}
+.bs{background:#2563eb}.bg{background:#059669}.bp{background:linear-gradient(90deg,#7c3aed,#db2777)}.bd{background:#334155}.btn:disabled{opacity:.5}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}
+.mc{background:#1e293b;border:2px solid #334155;border-radius:12px;padding:10px 4px;text-align:center;cursor:pointer}
+.mc.sel{border-color:#38bdf8}
+.lg{width:38px;height:38px;border-radius:10px;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px}
+.lbk{background:#E2136E}.lng{background:#F7941D}.lbn{background:#181A20;color:#F3BA2F;border:1px solid #F3BA2F}
+.fld{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:13px}
+.hi{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px;margin-top:6px;display:flex;justify-content:space-between;font-size:11px}
 .hdn{display:none}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#0f172a;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #334155;padding:6px 4px;z-index:99}
-.ni{background:none;border:none;color:#94a3b8;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:5px 2px;border-radius:10px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0f172a;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #334155;padding:5px;z-index:99}
+.ni{background:none;border:none;color:#94a3b8;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px;border-radius:8px}
 .ni.act{color:#fff;background:linear-gradient(135deg,#2563eb,#7c3aed);font-weight:bold}
 </style>
 </head>
 <body>
-
-<div class="top-bar">
-  <div class="u-info"><div class="u-av" id="uAv">F</div><div><div class="u-name" id="uNm">FreeTime User</div><div class="u-uid">UID: <span id="uId">000000</span></div></div></div>
-  <div class="brand-pill">✨ FreeTime</div>
-</div>
+<div class="tb"><div style="display:flex;align-items:center;gap:8px"><div class="av" id="uAv">F</div><div><b id="uNm" style="font-size:13px">FreeTime User</b><div style="font-size:10px;color:#cbd5e1">UID: <span id="uId">000000</span></div></div></div><span style="background:linear-gradient(90deg,#f59e0b,#ec4899);padding:4px 10px;border-radius:15px;font-size:11px;font-weight:bold">✨ FreeTime</span></div>
 
 <div id="p1" class="pg act">
-  <div class="bal-card">
-    <div><div class="bal-lbl">Current balance</div><div class="bal-num">$<span class="bD">0.000</span></div><div class="bal-upd" id="updTm">update: Just now</div></div>
-    <div class="min-pill">Min Withdraw: $2.00</div>
-  </div>
-  <div class="banner-box">
-    <div class="b-logo"><div class="b-circle">F</div><span>FreeTime</span></div>
-    <div style="font-size:11px;color:#e2e8f0;margin-top:6px">Watch Daily Ads & Earn Every Thursday!</div>
-  </div>
-  <div class="g4">
-    <div class="st-box c1"><div class="st-v">$<span class="tD">0.000</span></div><div class="st-l">Total income</div></div>
-    <div class="st-box c2"><div class="st-v"><span class="aD">0</span>/50</div><div class="st-l">Complete</div></div>
-    <div class="st-box c3"><div class="st-v"><span class="rD">0</span>/10</div><div class="st-l">Refer</div></div>
-    <div class="st-box c4"><div class="st-v">$<span class="wD">0.00</span></div><div class="st-l">Withdrawal</div></div>
-  </div>
-  <div class="cd"><h3>🚀 How to work?</h3><p>• Watch Daily Ads (50/day) or Claim Channel Rewards to earn.<br>• Complete 10 Refers & $2.00 balance for Thursday payment.</p><button class="btn b-grn wB" onclick="wAd()">▶️ Watch Daily Ad (+$0.002)</button></div>
+<div class="bc"><div><div style="font-size:11px">Current balance</div><div style="font-size:26px;font-weight:800">$<span class="bD">0.000</span></div><div style="font-size:10px" id="updTm">Just now</div></div><span style="background:rgba(0,0,0,.3);padding:6px 10px;border-radius:15px;font-size:11px">Min: $2.00</span></div>
+<div class="bn"><b style="font-size:20px;color:#38bdf8">💰 FreeTime Earning</b><div style="font-size:11px;color:#cbd5e1;margin-top:4px">Watch Daily Ads & Earn Every Thursday!</div></div>
+<div class="g4"><div class="sb c1"><b>$<span class="tD">0.000</span></b><div>Income</div></div><div class="sb c2"><b><span class="aD">0</span>/50</b><div>Complete</div></div><div class="sb c3"><b><span class="rD">0</span>/10</b><div>Refer</div></div><div class="sb c4"><b>$<span class="wD">0.00</span></b><div>Withdraw</div></div></div>
+<div class="cd"><h4 style="margin-bottom:5px">🚀 How to work?</h4><p style="font-size:12px;color:#cbd5e1">Watch 50 Ads daily ($0.002/ad) & complete 10 Refers for Thursday payment.</p><button class="btn bg wB" onclick="wAd()">▶️ Watch Daily Ad (+$0.002)</button></div>
 </div>
 
 <div id="p2" class="pg">
-  <div class="cd"><h3>📺 Daily Video Ads (<span class="aD">0</span>/50)</h3><p>Watch rewarded ads daily and earn $0.002 per ad instantly.</p><button class="btn b-grn wB" onclick="wAd()">▶️ Watch Ad (+$0.002)</button></div>
-  <div class="cd"><h3>🔔 Follow, Like & Subscribe Tasks</h3><p>Join & follow official channels to claim extra bonus:</p>
-    <button class="btn b-sky t1B" onclick="cT('t1','https://t.me'+'/FreeTimeEarningOfficial',0.01)">📢 Join Official Channel (+$0.010)</button>
-    <div id="cTasks"></div>
-  </div>
-  <div class="cd"><h3>🎯 Promote Your Channel / Add Task</h3><p>Add YouTube, Facebook, Instagram, X or Telegram tasks:</p>
-    <button class="btn b-pur" onclick="document.getElementById('addBox').classList.toggle('hdn')">➕ Add New Task</button>
-    <div id="addBox" class="hdn" style="margin-top:10px;padding:10px;background:#0f172a;border-radius:10px;border:1px solid #334155">
-      <select id="tPlat"><option value="▶️ YouTube">YouTube Subscribe/Like</option><option value="📘 Facebook">Facebook Follow/Like</option><option value="📸 Instagram">Instagram Follow/Like</option><option value="🐦 X (Twitter)">X (Twitter) Follow</option><option value="📢 Telegram">Telegram Join</option></select>
-      <input type="text" id="tName" placeholder="Task Title (e.g. Subscribe Channel)">
-      <input type="text" id="tLink" placeholder="Paste Link Here">
-      <select id="tPkg"><option value="200 Actions - 250 BDT">200 Follow/Sub (250 BDT)</option><option value="500 Actions - 550 BDT">500 Follow/Sub (550 BDT)</option><option value="1000 Actions - 1000 BDT">1000 Follow/Sub (1000 BDT)</option></select>
-      <button class="btn b-grn" onclick="subTask()">📩 Send Promotion Request</button>
-      <input type="password" id="aPin" placeholder="Admin PIN (Only for Admin)" style="margin-top:10px;border-color:#f59e0b">
-      <button class="btn b-sky" onclick="admAdd()">⚡ Instant Add (Admin)</button>
-    </div>
-    <button class="btn b-drk" onclick="window.open('https://t.me'+'/Sawun_S_ON','_blank')">🆘 Admin Support</button>
-  </div>
+<div class="cd"><h4>📺 Daily Video Ads (<span class="aD">0</span>/50)</h4><button class="btn bg wB" onclick="wAd()">▶️ Watch Ad (+$0.002)</button></div>
+<div class="cd"><h4>🔔 Follow, Like & Subscribe</h4><button class="btn bs t1B" onclick="cT('t1','https://t.me'+'/FreeTimeEarningOfficial',0.01)">📢 Join Official Channel (+$0.010)</button><div id="cTasks"></div></div>
+<div class="cd"><h4>🎯 Promote / Add Task</h4><button class="btn bp" onclick="document.getElementById('addBox').classList.toggle('hdn')">➕ Add New Task</button><div id="addBox" class="hdn" style="margin-top:8px"><div id="tForm"></div><button class="btn bg" onclick="subT()">📩 Send Request</button><button class="btn bs" onclick="admA()">⚡ Instant Add (Admin)</button></div><button class="btn bd" onclick="window.open('https://t.me'+'/Sawun_S_ON','_blank')">🆘 Admin Support</button></div>
 </div>
-
-<div id="p3" class="pg">
-  <div class="cd" style="text-align:center"><h3>👥 Your Team & Referrals</h3>
-    <div style="font-size:32px;font-weight:800;color:#38bdf8;margin:10px 0"><span class="rD">0</span> / 10 Refers</div>
-    <p>At least <b>10 Referrals</b> are required to unlock withdrawal. Share your invite link:</p>
-    <button class="btn b-pur" onclick="cpR()">🔗 Copy Referral Link</button>
-  </div>
-</div>
+<div id="p3" class="pg"><div class="cd" style="text-align:center"><h4>👥 Team & Referrals</h4><div style="font-size:28px;font-weight:bold;color:#38bdf8;margin:8px 0"><span class="rD">0</span> / 10 Refers</div><p style="font-size:12px;color:#cbd5e1">10 Refers required to unlock withdrawal.</p><button class="btn bp" onclick="cpR()">🔗 Copy Referral Link</button></div></div>
 
 <div id="p4" class="pg">
-  <div class="bal-card"><div><div class="bal-lbl">Available for withdrawal</div><div class="bal-num">$<span class="bD">0.000</span></div></div><div class="min-pill">Minimum $2.00</div></div>
-  <div style="font-size:14px;font-weight:bold;margin-bottom:4px">Select Payment Method</div>
-  <div class="m-grid">
-    <div class="m-card sel" onclick="selM('bKash',this)"><div class="lg-box lg-bk">🕊️</div><div class="m-txt">bKash</div></div>
-    <div class="m-card" onclick="selM('Nagad',this)"><div class="lg-box lg-ng">নগদ</div><div class="m-txt">Nagad</div></div>
+<div class="bc"><div><div style="font-size:11px">Available Balance</div><div style="font-size:26px;font-weight:800">$<span class="bD">0.000</span></div></div><span style="background:rgba(0,0,0,.3);padding:6px 10px;border-radius:15px;font-size:11px">Min: $2.00</span></div>
+<div class="mg"><div class="mc sel" onclick="selM('bKash',this)"><div class="lg lbk">🕊️</div><b style="font-size:12px">bKash</b></div><div class="mc" onclick="selM('Nagad',this)"><div class="lg lng">নগদ</div><b style="font-size:12px">Nagad</b></div><div class="mc" onclick="selM('Binance',this)"><div class="lg lbn">❖</div><b style="font-size:12px">Binance</b></div></div>
+<div class="cd"><div style="font-size:12px">Name: <b id="wName">User</b> | <span id="accLbl">bKash Number:</span></div><div id="wForm"></div><button class="btn bp" onclick="sW()">Withdraw Payment</button></div>
+<div class="cd"><h4>📜 History</h4><div id="hList" style="font-size:11px;color:#94a3b8">No history yet.</div></div>
+</div>
+
+<div id="p5" class="pg"><div class="cd"><h4>👤 Profile</h4><p style="font-size:13px;margin:8px 0">Name: <b id="pNm">User</b><br>UID: <b id="pId">000000</b><br>Payout: <b>Every Thursday</b></p><button class="btn bs" onclick="window.open('https://t.me'+'/FreeTimeEarningOfficial','_blank')">📢 Official Channel</button><button class="btn bd" onclick="window.open('https://t.me'+'/Sawun_S_ON','_blank')">🆘 Admin Support</button></div></div>
+
+<div class="nav">
+<button class="ni act" onclick="sw('p1',this)"><span>🏠</span><span>Home</span></button>
+<button class="ni" onclick="sw('p2',this)"><span>🧩</span><span>Tasks</span></button>
+<button class="ni" onclick="sw('p3',this)"><span>👥</span><span>Team</span></button>
+<button class="ni" onclick="sw('p4',this)"><span>💳</span><span>Withdraw</span></button>
+<button class="ni" onclick="sw('p5',this)"><span>👤</span><span>Profile</span></button>
+</div>
+
+<script>
+const TK="9070623132:AAFGnIbEhYQQzMn864VsmXoAlqvKX-nU_RY",CID="8820314230",PIN="8820";
+let uN="User",uI="0",uU="NoUser",selMethod="bKash";
+document.getElementById('wForm').innerHTML='<in'+'put id="acc" class="fld" placeholder="Enter bKash number">';
+document.getElementById('tForm').innerHTML='<sel'+'ect id="tPlat" class="fld"><op'+'tion>YouTube</op'+'tion><op'+'tion>Facebook</op'+'tion><op'+'tion>Instagram</op'+'tion><op'+'tion>X (Twitter)</op'+'tion><op'+'tion>Telegram</op'+'tion></sel'+'ect><in'+'put id="tName" class="fld" placeholder="Task Title"><in'+'put id="tLink" class="fld" placeholder="Paste Link"><in'+'put id="aPin" type="password" class="fld" placeholder="Admin PIN">';
+window.addEventListener('load',function(){document.getElementById('updTm').innerText="update: "+new Date().toLocaleTimeString();if(window.Telegram&&window.Telegram.WebApp){const t=window.Telegram.WebApp;t.expand();if(t.initDataUnsafe&&t.initDataUnsafe.user){uN=t.initDataUnsafe.user.first_name||"User";uI=t.initDataUnsafe.user.id||"0";uU=t.initDataUnsafe.user.username?"@"+t.initDataUnsafe.user.username:"NoUser";document.getElementById('uNm').innerText=uN;document.getElementById('pNm').innerText=uN;document.getElementById('wName').innerText=uN;document.getElementById('uId').innerText=uI;document.getElementById('pId').innerText=uI;document.getElementById('uAv').innerText=uN[0].toUpperCase()}}});
+function sw(id,b){document.querySelectorAll('.pg').forEach(p=>p.classList.remove('act'));document.querySelectorAll('.ni').forEach(n=>n.classList.remove('act'));document.getElementById(id).classList.add('act');b.classList.add('act')}
+function selM(m,el){selMethod=m;document.querySelectorAll('.mc').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');document.getElementById('accLbl').innerText=m==='Binance'?'Binance UID:':m+' Number:';document.getElementById('acc').placeholder='Enter '+m+' details'}
+const td=new Date().toDateString();if(localStorage.getItem('ld')!==td){localStorage.setItem('ld',td);localStorage.setItem('ac','0')}
+let bal=parseFloat(localStorage.getItem('ub'))||0,tot=parseFloat(localStorage.getItem('tb'))||bal,wdr=parseFloat(localStorage.getItem('wb'))||0,ac=parseInt(localStorage.getItem('ac'))||0,rc=parseInt(localStorage.getItem('rc'))||0;
+let hist=JSON.parse(localStorage.getItem('wh')||'[]'),cList=JSON.parse(localStorage.getItem('ct')||'[]');
+function ui(){document.querySelectorAll('.bD').forEach(e=>e.innerText=bal.toFixed(3));document.querySelectorAll('.tD').forEach(e=>e.innerText=tot.toFixed(3));document.querySelectorAll('.wD').forEach(e=>e.innerText=wdr.toFixed(2));document.querySelectorAll('.aD').forEach(e=>e.innerText=ac);document.querySelectorAll('.rD').forEach(e=>e.innerText=rc);if(ac>=50)document.querySelectorAll('.wB').forEach(b=>{b.innerText="✅ 50 Ads Done";b.disabled=true});if(localStorage.getItem('t1'))document.querySelectorAll('.t1B').forEach(b=>{b.innerText="✅ Joined";b.disabled=true});const hl=document.getElementById('hList');if(hist.length>0)hl.innerHTML=hist.map(x=>`<div class="hi"><span>$${x.amt} (${x.mth}) - ${x.acc}</span><span style="color:#fbbf24">⏳ Pending</span></div>`).join('');const cl=document.getElementById('cTasks');if(cList.length>0)cl.innerHTML=cList.map(x=>`<button class="btn bs" ${localStorage.getItem(x.id)?'disabled':''} onclick="cT('${x.id}','${x.u}',0.005)">${localStorage.getItem(x.id)?'✅ Done':x.p+': '+x.n+' (+$0.005)'}</button>`).join('')}
+ui();
+function wAd(){if(ac>=50)return alert('Daily limit reached!');if(typeof show_12373536==='function'){show_12373536().then(()=>{bal+=0.002;tot+=0.002;ac+=1;localStorage.setItem('ub',bal.toFixed(3));localStorage.setItem('tb',tot.toFixed(3));localStorage.setItem('ac',ac);ui();alert('+$0.002 Added!')}).catch(()=>alert('Try again.'))}else{alert('Ad loading, wait 2 sec.')}}
+function cpR(){const l='https://t.me'+'/FreeTimeEarning_bot?start='+uI;navigator.clipboard.writeText(l).then(()=>alert('Copied:\n'+l)).catch(()=>prompt('Copy:',l))}
+function cT(id,u,r){if(localStorage.getItem(id))return;window.open(u,'_blank');setTimeout(()=>{bal+=r;tot+=r;localStorage.setItem('ub',bal.toFixed(3));localStorage.setItem('tb',tot.toFixed(3));localStorage.setItem(id,'1');ui();alert('+$'+r.toFixed(3)+' Added!')},4000)}
+function subT(){const p=document.getElementById('tPlat').value,n=document.getElementById('tName').value.trim(),u=document.getElementById('tLink').value.trim();if(!n||!u)return alert('Fill all!');fetch('https://telegram.org'+'/bot'+TK+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CID,text:`📢 Task Request!\nUser: ${uN} (${uU})\nPlatform: ${p}\nTitle: ${n}\nLink: ${u}`})});alert('Request Sent!');document.getElementById('addBox').classList.add('hdn')}
+function admA(){if(document.getElementById('aPin').value!==PIN)return alert('Wrong PIN!');const p=document.getElementById('tPlat').value,n=document.getElementById('tName').value.trim(),u=document.getElementById('tLink').value.trim();if(!n||!u)return alert('Fill all!');cList.push({id:'ct'+Date.now(),p,n,u});localStorage.setItem('ct',JSON.stringify(cList));alert('Task Added!');ui();document.getElementById('addBox').classList.add('hdn')}
+function sW(){const a=document.getElementById('acc').value.trim();if(rc<10)return alert('10 Refers required!');if(bal<2)return alert('Min $2.00 required!');if(!a)return alert('Enter number/UID!');const amt=bal.toFixed(2);fetch('https://telegram.org'+'/bot'+TK+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CID,text:`🔔 Withdraw!\nUser: ${uN} (${uU})\nID: ${uI}\nAmount: $${amt}\nMethod: ${selMethod}\nAccount: ${a}`})});hist.unshift({amt,mth:selMethod,acc:a});localStorage.setItem('wh',JSON.stringify(hist));wdr+=parseFloat(amt);localStorage.setItem('wb',wdr.toFixed(2));alert('Submitted! Paid Thursday.');bal=0;localStorage.setItem('ub','0');document.getElementById('acc').value='';ui()}
+</script>
+</body>
+</html>
