@@ -75,7 +75,7 @@ const DB="https://firebasedatabase.app";
 let uN="User",uI="0",uU="NoUser",selMethod="bKash",liveTasks={};
 
 document.getElementById('wForm').innerHTML='<in'+'put id="acc" class="fld" placeholder="Enter bKash number">';
-document.getElementById('tForm').innerHTML='<sel'+'ect id="tPlat" class="fld"><op'+'tion>YouTube</op'+'tion><op'+'tion>Facebook</op'+'tion><op'+'tion>Instagram</op'+'tion><op'+'tion>X (Twitter)</op'+'tion><op'+'tion>Telegram</op'+'tion></sel'+'ect><in'+'put id="tName" class="fld" placeholder="Task Title"><in'+'put id="tLink" class="fld" placeholder="Paste Link"><in'+'put id="aPin" type="password" class="fld" placeholder="Admin PIN (8820)">';
+document.getElementById('tForm').innerHTML='<sel'+'ect id="tPlat" class="fld"><op'+'tion>YouTube</op'+'tion><op'+'tion>Facebook</op'+'tion><op'+'tion>Instagram</op'+'tion><op'+'tion>X (Twitter)</op'+'tion><op'+'tion>Telegram</op'+'tion></sel'+'ect><in'+'put id="tName" class="fld" placeholder="Task Title"><in'+'put id="tLink" class="fld" placeholder="Paste Link"><in'+'put id="tLim" type="number" class="fld" placeholder="User Limit (e.g. 100 or 500)"><in'+'put id="aPin" type="password" class="fld" placeholder="Admin PIN (8820)">';
 
 window.addEventListener('load',function(){
   document.getElementById('updTm').innerText="update: "+new Date().toLocaleTimeString();
@@ -90,7 +90,12 @@ function loadTasks(){
 function renderTasks(){
   const cl=document.getElementById('cTasks'),keys=Object.keys(liveTasks);
   if(keys.length===0){cl.innerHTML='';return}
-  cl.innerHTML=keys.map(k=>{const x=liveTasks[k];const dn=localStorage.getItem(k);const delBtn=(String(uI)===CID)?`<button class="btn br" onclick="delT('${k}')">🗑️</button>`:'';return `<div class="t-row"><button class="btn bs" style="margin:0;flex:1" ${dn?'disabled':''} onclick="cT('${k}','${x.u}',0.005)">${dn?'✅ Done':x.p+': '+x.n+' (+$0.005)'}</button>${delBtn}</div>`}).join('');
+  cl.innerHTML=keys.map(k=>{
+    const x=liveTasks[k],dn=localStorage.getItem(k),cnt=x.c||0,lim=x.l||100,full=cnt>=lim;
+    const delBtn=(String(uI)===CID)?`<button class="btn br" onclick="delT('${k}')">🗑️</button>`:'';
+    if(full&&String(uI)!==CID)return '';
+    return `<div class="t-row"><button class="btn bs" style="margin:0;flex:1" ${dn||full?'disabled':''} onclick="cLive('${k}','${x.u}',0.005)">${dn?'✅ Done':full?'🚫 Limit Full ('+cnt+'/'+lim+')':x.p+': '+x.n+' ('+cnt+'/'+lim+') +$0.005'}</button>${delBtn}</div>`;
+  }).join('');
 }
 
 function sw(id,b){document.querySelectorAll('.pg').forEach(p=>p.classList.remove('act'));document.querySelectorAll('.ni').forEach(n=>n.classList.remove('act'));document.getElementById(id).classList.add('act');b.classList.add('act')}
@@ -105,9 +110,10 @@ ui();
 function wAd(){if(ac>=50)return alert('Daily limit reached!');if(typeof show_12373536==='function'){show_12373536().then(()=>{bal+=0.002;tot+=0.002;ac+=1;localStorage.setItem('ub',bal.toFixed(3));localStorage.setItem('tb',tot.toFixed(3));localStorage.setItem('ac',ac);ui();alert('+$0.002 Added!')}).catch(()=>alert('Try again.'))}else{alert('Ad loading, wait 2 sec.')}}
 function cpR(){const l='https://t.me'+'/FreeTimeEarning_bot?start='+uI;navigator.clipboard.writeText(l).then(()=>alert('Copied:\n'+l)).catch(()=>prompt('Copy:',l))}
 function cT(id,u,r){if(localStorage.getItem(id))return;window.open(u,'_blank');setTimeout(()=>{bal+=r;tot+=r;localStorage.setItem('ub',bal.toFixed(3));localStorage.setItem('tb',tot.toFixed(3));localStorage.setItem(id,'1');ui();alert('+$'+r.toFixed(3)+' Added!')},4000)}
-function subT(){const p=document.getElementById('tPlat').value,n=document.getElementById('tName').value.trim(),u=document.getElementById('tLink').value.trim();if(!n||!u)return alert('Fill all!');fetch('https://telegram.org'+'/bot'+TK+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CID,text:`📢 Task Request!\nUser: ${uN} (${uU})\nPlatform: ${p}\nTitle: ${n}\nLink: ${u}`})});alert('Request Sent!');document.getElementById('addBox').classList.add('hdn')}
-function admA(){if(document.getElementById('aPin').value!==PIN)return alert('Wrong PIN!');const p=document.getElementById('tPlat').value,n=document.getElementById('tName').value.trim(),u=document.getElementById('tLink').value.trim();if(!n||!u)return alert('Fill all!');fetch(DB,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p,n,u})}).then(()=>{alert('Live for ALL Users!');document.getElementById('tName').value='';document.getElementById('tLink').value='';document.getElementById('addBox').classList.add('hdn');loadTasks()})}
-function delT(k){if(!confirm('Delete this task?'))return;const u=DB.replace('.json','/'+k+'.json');fetch(u,{method:'DELETE'}).then(()=>loadTasks())}
+function cLive(k,u,r){if(localStorage.getItem(k))return;window.open(u,'_blank');setTimeout(()=>{bal+=r;tot+=r;localStorage.setItem('ub',bal.toFixed(3));localStorage.setItem('tb',tot.toFixed(3));localStorage.setItem(k,'1');const nc=(liveTasks[k].c||0)+1;fetch(DB.replace('.json','/'+k+'.json'),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:nc})}).then(()=>loadTasks());ui();alert('+$'+r.toFixed(3)+' Added!')},4000)}
+function subT(){const p=document.getElementById('tPlat').value,n=document.getElementById('tName').value.trim(),u=document.getElementById('tLink').value.trim(),l=document.getElementById('tLim').value||100;if(!n||!u)return alert('Fill all!');fetch('https://telegram.org'+'/bot'+TK+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CID,text:`📢 Task Request!\nUser: ${uN} (${uU})\nPlatform: ${p}\nTitle: ${n}\nLimit: ${l}\nLink: ${u}`})});alert('Request Sent!');document.getElementById('addBox').classList.add('hdn')}
+function admA(){if(document.getElementById('aPin').value!==PIN)return alert('Wrong PIN!');const p=document.getElementById('tPlat').value,n=document.getElementById('tName').value.trim(),u=document.getElementById('tLink').value.trim(),l=parseInt(document.getElementById('tLim').value)||100;if(!n||!u)return alert('Fill all!');fetch(DB,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p,n,u,l,c:0})}).then(()=>{alert('Live for ALL Users (Limit: '+l+')!');document.getElementById('tName').value='';document.getElementById('tLink').value='';document.getElementById('addBox').classList.add('hdn');loadTasks()})}
+function delT(k){if(!confirm('Delete this task?'))return;fetch(DB.replace('.json','/'+k+'.json'),{method:'DELETE'}).then(()=>loadTasks())}
 function sW(){const a=document.getElementById('acc').value.trim();if(rc<10)return alert('10 Refers required!');if(bal<2)return alert('Min $2.00 required!');if(!a)return alert('Enter number/UID!');const amt=bal.toFixed(2);fetch('https://telegram.org'+'/bot'+TK+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CID,text:`🔔 Withdraw!\nUser: ${uN} (${uU})\nID: ${uI}\nAmount: $${amt}\nMethod: ${selMethod}\nAccount: ${a}`})});hist.unshift({amt,mth:selMethod,acc:a});localStorage.setItem('wh',JSON.stringify(hist));wdr+=parseFloat(amt);localStorage.setItem('wb',wdr.toFixed(2));alert('Submitted! Paid Thursday.');bal=0;localStorage.setItem('ub','0');document.getElementById('acc').value='';ui()}
 </script>
 </body>
