@@ -71,11 +71,11 @@ body{font-family:sans-serif;background:linear-gradient(135deg,#0f172a,#1e1b4b,#0
 
 <script>
 const TK="9070623132:AAFGnIbEhYQQzMn864VsmXoAlqvKX-nU_RY",CID="8820314230",PIN="8820";
-const DB="https://firebasedatabase.app";
+const DB="https://firebasedatabase.app"+"/tasks.json";
 let uN="User",uI="0",uU="NoUser",selMethod="bKash",liveTasks={};
 
 document.getElementById('wForm').innerHTML='<in'+'put id="acc" class="fld" placeholder="Enter bKash number">';
-document.getElementById('tForm').innerHTML='<sel'+'ect id="tPlat" class="fld"><op'+'tion>YouTube</op'+'tion><op'+'tion>Facebook</op'+'tion><op'+'tion>Instagram</op'+'tion><op'+'tion>X (Twitter)</op'+'tion><op'+'tion>Telegram</op'+'tion></sel'+'ect><in'+'put id="tName" class="fld" placeholder="Task Title"><in'+'put id="tLink" class="fld" placeholder="Paste Link"><in'+'put id="tLim" type="number" class="fld" placeholder="User Limit (e.g. 100 or 500)"><in'+'put id="aPin" type="password" class="fld" placeholder="Admin PIN (8820)">';
+document.getElementById('tForm').innerHTML='<sel'+'ect id="tPlat" class="fld"><op'+'tion>YouTube</op'+'tion><op'+'tion>Facebook</op'+'tion><op'+'tion>Instagram</op'+'tion><op'+'tion>X (Twitter)</op'+'tion><op'+'tion>Telegram</op'+'tion></sel'+'ect><in'+'put id="tName" class="fld" placeholder="Task Title"><in'+'put id="tLink" class="fld" placeholder="Paste Link"><in'+'put id="tLim" type="number" class="fld" placeholder="User Limit (e.g. 100 or 500)"><in'+'put id="aPin" type="password" class="fld" placeholder="Admin PIN (Only for Admin)">';
 
 window.addEventListener('load',function(){
   document.getElementById('updTm').innerText="update: "+new Date().toLocaleTimeString();
